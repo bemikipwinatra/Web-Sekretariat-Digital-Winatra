@@ -78,3 +78,14 @@ Tanpa kolom ini, keputusan Disetujui tetap jalan, tetapi Revisi/Ditolak ditolak 
 - **Kritik dan saran** (khusus LPJ) hanya dibaca BEM. Dibuang di sisi server dari semua data Kemahasiswaan, bukan hanya disembunyikan di tampilan.
 - Admin: tab Tinjau Proposal, Tinjau LPJ, Proposal BEM, LPJ BEM (dokumen BEM sendiri langsung ke Kemahasiswaan).
 - Wajib setelah mengganti Code.gs: jalankan `setup` sekali (membuat sheet `lpj` dan kolom `jenis` pada sheet `proker`), lalu deploy versi baru.
+
+## Nominal ACC (v7.1)
+- Nominal ACC ditetapkan **Kemahasiswaan saat meninjau proposal** (jenis Dana): pilihan Full, Setengah, atau Bebas. Tidak ada pada form Kemahasiswaan lainnya.
+- LPJ **mewarisi** nominal ACC dari proposal yang dipilih (dihitung server, tidak bisa diisi manual). Tampil di tabel ormawa, admin, dan Kemahasiswaan.
+- Admin (BEM) melihat status dan catatan Kemahasiswaan pada proposal maupun LPJ, di tabel dan di popup Tinjau. Kritik dan saran tetap hanya terlihat oleh BEM.
+
+## Saklar ON/OFF data orang (v7.2)
+- Admin BEM: tab **Struktur**, **Tim Web**, dan **Kementerian** masing-masing punya saklar "Tampilkan data di web".
+- **ON**: nama dan foto tampil normal. **OFF**: nama dan foto diganti placeholder yang diburamkan.
+- Penyamaran dilakukan di server (Apps Script), jadi nama asli tidak ikut terkirim ke browser pengunjung. Admin tetap melihat data asli.
+- Setiap saklar berdiri sendiri. Disimpan di sheet `pengaturan` (dibuat otomatis). Tanpa pengaturan = ON.

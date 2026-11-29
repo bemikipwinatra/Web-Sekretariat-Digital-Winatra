@@ -15,7 +15,7 @@ kementerian:[
 proker:[{id:1,ormawa:'UKM Demo',program:'Latihan Rutin',waktu:'Januari 2027',anggaran:'500000',pj:'Nama PJ',kontak:'',tautan:'',deskripsi:'Contoh proker.',status:'Ditinjau'}],
 users:[{username:'admin',nama:'Admin Demo',role:'admin',ormawa:''},{username:'ormawa',nama:'Ormawa Demo',role:'ormawa',ormawa:'UKM Demo'}]};
 
-window.DEMO.pejabat=[{id:1,jabatan:'Presiden BEM',nama:'Dedy Indra Setiawan',foto:'',urut:1},{id:2,jabatan:'Wakil Presiden BEM',nama:'Lita Marga Ningrum',foto:'',urut:2},{id:3,jabatan:'Sekretaris Kabinet',nama:'Fulan',foto:'',urut:3},{id:4,jabatan:'Dewan Pertimbangan Presiden',nama:'Belum diisi',foto:'',urut:4},{id:5,jabatan:'Staf Khusus Bidang Komunikasi',nama:'Belum diisi',foto:'',urut:5}];
-window.DEMO.tim=[{id:1,peran:'Pimpinan Produksi',nama:'Dedy Indra Setiawan',foto:'',urut:1},{id:2,peran:'Penanggung Jawab',nama:'Aulia',foto:'',urut:2},{id:3,peran:'Monitoring & Maintenance',nama:'Yoga',foto:'',urut:3}];
+window.DEMO.pejabat=[{id:1,jabatan:'Presiden BEM',nama:'Nama Presiden',foto:'',urut:1},{id:2,jabatan:'Wakil Presiden BEM',nama:'Nama Wakil Presiden',foto:'',urut:2},{id:3,jabatan:'Sekretaris Kabinet',nama:'Nama Sekretaris',foto:'',urut:3},{id:4,jabatan:'Dewan Pertimbangan Presiden',nama:'Belum diisi',foto:'',urut:4},{id:5,jabatan:'Staf Khusus Bidang Komunikasi',nama:'Belum diisi',foto:'',urut:5}];
+window.DEMO.tim=[{id:1,peran:'Pimpinan Produksi',nama:'Nama Presiden',foto:'',urut:1},{id:2,peran:'Penanggung Jawab',nama:'Nama Anggota B',foto:'',urut:2},{id:3,peran:'Monitoring & Maintenance',nama:'Nama Anggota C',foto:'',urut:3}];
 
 window.DEMO.event.push({id:4,judul:'Seminar Literasi',penyelenggara:'UKM Demo',tanggal:'2026-12-28',lokasi:'Aula Kampus',poster:'',juknis:'',narahubung:'Panitia',kontak:'081234567899',pemilik:'ormawa',status:'Menunggu',catatan:'',arsip:''});

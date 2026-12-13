@@ -277,3 +277,5 @@ body[data-page^="dash"] .sec::before,body[data-page^="dash"] .sec::after{display
 .bk.ev p{-webkit-line-clamp:2}
 .bk.ev .tag{font-size:.75rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .bk.ev .btn-px{pointer-events:none}
+
+.pimx{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%;max-width:760px}.pimx .pr{flex:1 1 280px}

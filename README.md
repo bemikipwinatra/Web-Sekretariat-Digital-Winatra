@@ -89,3 +89,10 @@ Tanpa kolom ini, keputusan Disetujui tetap jalan, tetapi Revisi/Ditolak ditolak 
 - **ON**: nama dan foto tampil normal. **OFF**: nama dan foto diganti placeholder yang diburamkan.
 - Penyamaran dilakukan di server (Apps Script), jadi nama asli tidak ikut terkirim ke browser pengunjung. Admin tetap melihat data asli.
 - Setiap saklar berdiri sendiri. Disimpan di sheet `pengaturan` (dibuat otomatis). Tanpa pengaturan = ON.
+
+## Database struktur = tampilan web (v8)
+- Semua orang di halaman Struktur kini ada di SATU tabel Google Sheets: sheet `struktur` (id, urut, bagian, jabatan, nama, foto, ikon). Satu baris = satu orang. Bagian = `Pimpinan` atau nama kementerian.
+- Halaman Struktur, halaman Kementerian, dan panel admin Struktur membaca tabel yang sama, jadi isinya selalu sama dengan yang tampil di web. Boleh diedit langsung di Sheets maupun di panel admin (tambah, ubah, hapus).
+- Nama menteri, kepala departemen, dan foto tidak lagi diisi di tab Kementerian. Tab Kementerian hanya untuk nama kementerian, tupoksi, call center, logo, urutan, dan daftar departemen (nama, ikon, tupoksi).
+- Tabel `struktur` dibuat otomatis dari data lama (sheet `pejabat` + `kementerian`) saat pertama diakses. Sheet `pejabat` dan kolom `menteri`/`foto` di `kementerian` tidak dipakai lagi oleh web.
+- Diagnosa: jalankan `infoDatabase` di Apps Script untuk melihat spreadsheet mana yang dipakai web beserta jumlah baris tiap sheet. `migrasiStruktur` menyusun ulang tabel dari data lama (menghapus isi tabel struktur sekarang).

@@ -96,3 +96,9 @@ Tanpa kolom ini, keputusan Disetujui tetap jalan, tetapi Revisi/Ditolak ditolak 
 - Nama menteri, kepala departemen, dan foto tidak lagi diisi di tab Kementerian. Tab Kementerian hanya untuk nama kementerian, tupoksi, call center, logo, urutan, dan daftar departemen (nama, ikon, tupoksi).
 - Tabel `struktur` dibuat otomatis dari data lama (sheet `pejabat` + `kementerian`) saat pertama diakses. Sheet `pejabat` dan kolom `menteri`/`foto` di `kementerian` tidak dipakai lagi oleh web.
 - Diagnosa: jalankan `infoDatabase` di Apps Script untuk melihat spreadsheet mana yang dipakai web beserta jumlah baris tiap sheet. `migrasiStruktur` menyusun ulang tabel dari data lama (menghapus isi tabel struktur sekarang).
+
+## Struktur sesuai PDF terbaru (v9)
+- Struktur: 25 orang (Pimpinan 3, Staf Khusus 5, lima kementerian dengan Menteri dan Deputi). Semua tersimpan di sheet `struktur` dengan kolom tambahan `tupoksi` (tugas pokok dan fungsi, satu baris satu poin).
+- Halaman Struktur: tiap orang punya kotak sendiri (foto, nama, jabatan, logo lembaga). Klik kotak untuk melihat tugas pokok dan fungsi. Staf Khusus berada di kolom kanan di bawah Sekretaris Kabinet.
+- Halaman Kementerian membaca nama dan tugas pokok dari sheet `struktur` yang sama. Tab admin Kementerian hanya berisi nama kementerian, call center, logo, dan urutan.
+- Memperbarui tabel struktur lama: jalankan fungsi `terapkanStrukturBaru` di Apps Script SEKALI. Foto dipertahankan jika nama sama.

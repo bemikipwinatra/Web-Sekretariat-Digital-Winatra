@@ -80,25 +80,30 @@ const person=(p,cls='',w=104,tag='div',href='')=>`<${tag} class="pc ${cls}"${hre
 const dc=m=>{if(m.logo==='presiden-wapres')return 'Pimpinan BEM';const d=J(m.departemen),n=d.filter(i=>/^Departemen/.test(i.n)).length,st=d.length-n;return `${n} departemen${st?` &middot; ${st} staf`:''}`};
 const ICO={'sekretaris':'sekretaris-kabinet','pertimbangan':'dewan-pertimbangan-presiden','khusus':'staf-khusus-komunikasi'};
 const icoOf=j=>{const k=Object.keys(ICO).find(x=>String(j).toLowerCase().includes(x));return k?`assets/ikon/${ICO[k]}.png`:''};
-const pr=(p,o={})=>{const t=o.tag||'div';return `<${t} class="pr ${o.cls||''}"${o.href?` href="${o.href}"`:''}>${photo(p.foto,p.nama,o.w||52)}<span class="pt"><b>${esc(p.nama||'Belum diisi')}</b><small>${esc(p.jabatan)}</small></span>${o.logo?`<img class="pl" src="${o.logo}" alt="">`:''}</${t}>`};
+const pr=(p,o={})=>{const t=o.tag||'div';return `<${t} class="pr ${o.cls||''}"${o.href?` href="${o.href}"`:''}${o.at?' '+o.at:''}>${photo(p.foto,p.nama,o.w||52)}<span class="pt"><b>${esc(p.nama||'Belum diisi')}</b><small>${esc(p.jabatan)}</small></span>${o.logo?`<img class="pl" src="${o.logo}" alt="">`:''}</${t}>`};
 async function struktur(){
-  const [k,rows,off]=await Promise.all([get('kementerian','struktur'),get('struktur','struktur'),isOff('struktur')]);k.sort((a,b)=>a.urut-b.urut);const by=g=>rows.filter(r=>r.bagian===g).sort((a,b)=>(+a.urut||0)-(+b.urut||0)),p=by('Pimpinan'),mnOf=m=>by(m.nama).find(r=>/^menteri$/i.test(r.jabatan))||{},ikn=r=>r.ikon?'assets/ikon/'+esc(r.ikon)+'.png':icoOf(r.jabatan);
-  const mem=k.filter(x=>x.logo!=='presiden-wapres'),pres=p.find(x=>/^presiden/i.test(x.jabatan)),wp=p.find(x=>/^wakil/i.test(x.jabatan)),sek=p.find(x=>/sekretaris/i.test(x.jabatan)),rest=p.filter(x=>!/^presiden|^wakil|sekretaris/i.test(x.jabatan)),LG='assets/logo/presiden-wapres.png';
-  const dep=m=>by(m.nama).filter(r=>!/^menteri$/i.test(r.jabatan)).map(r=>`<li>${r.ikon?`<img src="assets/ikon/${esc(r.ikon)}.png" alt="">`:'<i></i>'}<span><b>${esc(r.nama||'Belum diisi')}</b><small>${esc(r.jabatan)}</small></span></li>`).join('');
-  return head('Struktur Organisasi','Susunan Kabinet Winatra')+`<section class="sec"><div class="container"><div class="org3${off?' is-off':''}">
-  ${pres?`<div class="olead">${pr(pres,{cls:'dk big',w:64,logo:LG})}</div><div class="vl s"></div>`:''}
-  ${wp?`<div class="wprow"><div class="olead">${pr(wp,{cls:'wp big',w:64,logo:LG})}</div>${sek?`<div class="vl s sekv"></div><div class="sekr">${pr(sek,{w:52,logo:ikn(sek)})}</div>`:''}</div><div class="vl tall"></div>`:''}
-  ${rest.length?`<div class="pimx">${rest.map(r=>pr(r,{w:48,logo:ikn(r)})).join('')}</div><div class="vl s"></div>`:''}
-  <div class="kids2" style="--n:${mem.length||1}">${mem.map(m=>`<div class="kc"><div class="mn"><a class="mh" href="#/kementerian/${esc(m.id)}"><img src="assets/logo/${esc(m.logo)}.png" alt=""><b>${esc(m.nama)}</b></a>${pr({foto:mnOf(m).foto,nama:mnOf(m).nama,jabatan:'Menteri'},{cls:'flat',w:48})}<ul class="dl3">${dep(m)}</ul></div></div>`).join('')}</div></div></div></section>`}
+  const [k,rows,off]=await Promise.all([get('kementerian','struktur'),get('struktur','struktur'),isOff('struktur')]);k.sort((a,b)=>a.urut-b.urut);S.stRows=rows;
+  const by=g=>rows.filter(r=>r.bagian===g).sort((a,b)=>(+a.urut||0)-(+b.urut||0)),isMn=r=>/^menteri\b/i.test(r.jabatan),mem=k.filter(x=>x.logo!=='presiden-wapres'),LG='assets/logo/presiden-wapres.png';
+  const ico=(r,fb)=>r.ikon?`assets/ikon/${esc(r.ikon)}.png`:fb;
+  const box=(r,o={})=>pr(r,{...o,tag:r.tupoksi?'button':'div',at:r.tupoksi?`type="button" data-st="${esc(r.id)}" title="Lihat tugas pokok dan fungsi"`:''});
+  const p=by('Pimpinan'),pres=p.find(x=>/^presiden/i.test(x.jabatan)),wp=p.find(x=>/^wakil/i.test(x.jabatan)),sek=p.find(x=>/sekretaris/i.test(x.jabatan)),sf=[...by('Staf Khusus'),...p.filter(x=>![pres,wp,sek].includes(x))];
+  const top=`<div class="top4">
+    ${pres?`<div class="t-pres">${box(pres,{cls:'dk big',w:60,logo:LG})}</div>`:''}<div class="t-v1"></div>
+    ${wp?`<div class="t-wp">${box(wp,{cls:'wp big',w:60,logo:LG})}</div>`:''}
+    ${sek?`<div class="t-sk">${box(sek,{w:52,logo:ico(sek,'assets/ikon/sekretaris-kabinet.png')})}</div>`:''}
+    ${sf.length?`<div class="t-sf"><div class="hd2 sfh"><img class="pl" src="${LG}" alt=""><b>Staf Khusus</b></div><div class="sfl">${sf.map(r=>`<div class="sfi">${box(r,{w:44,logo:ico(r,LG)})}</div>`).join('')}</div></div>`:''}
+    <div class="t-trunk"></div></div>`;
+  const tier=`<div class="mt4" style="--n:${mem.length||1}">${mem.map(m=>{const ppl=by(m.nama),mn=ppl.find(isMn),lg='assets/logo/'+esc(m.logo)+'.png';return `<div class="mc"><a class="hd2 mhd" href="#/kementerian/${esc(m.id)}"><img class="pl" src="${lg}" alt=""><b>${esc(m.nama)}</b></a><div class="sfl">${[mn,...ppl.filter(x=>x!==mn)].filter(Boolean).map(r=>`<div class="sfi">${box(r,{w:44,logo:ico(r,lg)})}</div>`).join('')}</div></div>`}).join('')}</div>`;
+  return head('Struktur Organisasi','Susunan Kabinet Winatra')+`<section class="sec"><div class="wide"><div class="org4${off?' is-off':''}">${top}${tier}</div></div></section>`}
 async function kementerian(id){
   const [k0,rows,off]=await Promise.all([get('kementerian','kementerian'),get('struktur','kementerian'),isOff('kementerian')]);const k=k0.sort((a,b)=>a.urut-b.urut);
-  const by=g=>rows.filter(r=>r.bagian===g).sort((a,b)=>(+a.urut||0)-(+b.urut||0)),isMn=r=>/^menteri$/i.test(r.jabatan),mnOf=m=>by(m.nama).find(isMn)||{};
-  const cnt=m=>{if(m.logo==='presiden-wapres')return 'Pimpinan BEM';const r=by(m.nama).filter(x=>!isMn(x)),d=r.filter(x=>/^departemen/i.test(x.jabatan)).length;return `${d} departemen${r.length-d?` &middot; ${r.length-d} staf`:''}`};
+  const by=g=>rows.filter(r=>r.bagian===g).sort((a,b)=>(+a.urut||0)-(+b.urut||0)),isMn=r=>/^menteri\b/i.test(r.jabatan),mnOf=m=>by(m.nama).find(isMn)||{};
+  const cnt=m=>{if(m.logo==='presiden-wapres')return 'Pimpinan BEM';const r=by(m.nama).filter(x=>!isMn(x)),d=r.filter(x=>/^(deputi|departemen)/i.test(x.jabatan)).length;return `${d} deputi${r.length-d?` &middot; ${r.length-d} staf`:''}`};
   if(id){const x=k.find(i=>String(i.id)===id);if(!x)return empty('Tidak ditemukan.');
     const isP=x.logo==='presiden-wapres',all=by(isP?'Pimpinan':x.nama),lead=isP?all.filter(r=>/^(presiden|wakil)/i.test(r.jabatan)):all.filter(isMn),deps=all.filter(r=>!lead.includes(r));
-    const li=t=>`<ul class="mt-2">${String(t||'').split('\n').filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`,tp=r=>(J(x.departemen).find(d=>d.n===r.jabatan)||{}).t||'';
+    const li=t=>`<ul class="mt-2">${String(t||'').split('\n').filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`,tp=r=>r.tupoksi||(J(x.departemen).find(d=>d.n===r.jabatan)||{}).t||'';
     const dcard=r=>`<div class="dcard">${photo(r.foto,r.nama||r.jabatan,72)}<div class="dbody"><b class="dn">${esc(r.nama||'Belum diisi')}</b><span class="dd">${r.ikon?`<img src="assets/ikon/${esc(r.ikon)}.png" alt="">`:''}${esc(r.jabatan)}</span>${tp(r)?`<details><summary>Lihat tupoksi</summary>${li(tp(r))}</details>`:''}</div></div>`;
-    return head(esc(x.nama),cnt(x))+`<section class="sec"><div class="container"><div class="row g-4${off?' is-off':''}"><div class="col-lg-5"><div class="card"><div class="kc-top"><div class="d-grid gap-3">${lead.map(l=>`<div class="ldr">${photo(l.foto,l.nama,84)}<div><span class="tag">${esc(l.jabatan)}</span><div class="mname">${esc(l.nama||'Belum diisi')}</div></div></div>`).join('')}</div><img class="kimg" src="assets/logo/${esc(x.logo)}.png" alt="Logo ${esc(x.nama)}"></div><h3 class="mt-3">Tugas pokok dan fungsi</h3>${li(x.tupoksi)||'<p>Belum diisi.</p>'}<h3 class="mt-3">Call center</h3><p>${x.callcenter?(wa(x.callcenter)?`<a href="${wa(x.callcenter)}" target="_blank" rel="noopener">${esc(x.callcenter)}</a>`:esc(x.callcenter)):'Belum tersedia.'}</p></div></div><div class="col-lg-7"><div class="grid">${deps.map(dcard).join('')}</div></div></div><a class="btn-px alt mt-4" href="#/kementerian"><i class="bi bi-arrow-left"></i> Kembali</a></div></section>`}
+    return head(esc(x.nama),cnt(x))+`<section class="sec"><div class="container"><div class="row g-4${off?' is-off':''}"><div class="col-lg-5"><div class="card"><div class="kc-top"><div class="d-grid gap-3">${lead.map(l=>`<div class="ldr">${photo(l.foto,l.nama,84)}<div><span class="tag">${esc(l.jabatan)}</span><div class="mname">${esc(l.nama||'Belum diisi')}</div></div></div>`).join('')}</div><img class="kimg" src="assets/logo/${esc(x.logo)}.png" alt="Logo ${esc(x.nama)}"></div><h3 class="mt-3">Tugas pokok dan fungsi</h3>${li((lead[0]&&lead[0].tupoksi)||x.tupoksi)||'<p>Belum diisi.</p>'}<h3 class="mt-3">Call center</h3><p>${x.callcenter?(wa(x.callcenter)?`<a href="${wa(x.callcenter)}" target="_blank" rel="noopener">${esc(x.callcenter)}</a>`:esc(x.callcenter)):'Belum tersedia.'}</p></div></div><div class="col-lg-7"><div class="grid">${deps.map(dcard).join('')}</div></div></div><a class="btn-px alt mt-4" href="#/kementerian"><i class="bi bi-arrow-left"></i> Kembali</a></div></section>`}
   const ks=k.filter(x=>x.logo!=='presiden-wapres');
   return head('Kementerian dan Departemen','Tugas pokok, fungsi, dan jalur pengaduan')+sec('','',`<div class="grid g3${off?' is-off':''}">${rv(ks,x=>`<a class="card" href="#/kementerian/${esc(x.id)}"><div class="kc-top">${photo(mnOf(x).foto,mnOf(x).nama,84)}<img class="kimg" src="assets/logo/${esc(x.logo)}.png" alt=""></div><div class="mname mt-2">${esc(mnOf(x).nama||'Belum diisi')}</div><h3 class="kname">${esc(x.nama)}</h3><p>${cnt(x)} &middot; Call center: ${esc(x.callcenter||'-')}</p></a>`)}</div>`)}
 let evFilter='Semua';
@@ -133,9 +138,9 @@ const FIELDS={
  ebook:[['judul','Judul'],['penulis','Penulis'],['kategori','Kategori'],['sampul','Tautan sampul (Drive)','url'],['tautan','Tautan e-book (Drive)','url']],
  template:[['nama','Nama template'],['kategori','Kategori'],['tautan','Tautan file (Drive)','url']],
  tim:[['peran','Peran (contoh: Pimpinan Produksi)'],['nama','Nama'],['foto','Foto (tautan Google Drive)','url'],['urut','Urutan','number']],
- struktur:[['bagian','Bagian','bg'],['jabatan','Jabatan'],['nama','Nama'],['foto','Foto (tautan Google Drive)','url'],['urut','Urutan','number'],['ikon','Nama file ikon (opsional)']],
+ struktur:[['bagian','Bagian','bg'],['jabatan','Jabatan'],['nama','Nama'],['foto','Foto (tautan Google Drive)','url'],['urut','Urutan','number'],['ikon','Nama file ikon (opsional)'],['tupoksi','Tugas pokok dan fungsi (satu baris satu poin)','area']],
  pejabat:[['jabatan','Jabatan'],['nama','Nama'],['foto','Foto (tautan Google Drive)','url'],['urut','Urutan','number']],
- kementerian:[['nama','Nama kementerian'],['tupoksi','Tupoksi (satu baris satu poin)','area'],['callcenter','Call center (WhatsApp)','tel'],['logo','Nama file logo'],['urut','Urutan','number'],['departemen','Departemen dan staf','dep']],
+ kementerian:[['nama','Nama kementerian'],['callcenter','Call center (WhatsApp)','tel'],['logo','Nama file logo'],['urut','Urutan','number']],
  users:[['username','Username'],['password','Kata sandi (kosongkan jika tidak diubah)','password'],['nama','Nama'],['role','Peran','select:ormawa,admin,kemahasiswaan'],['ormawa','Nama ormawa']]};
 let S={sheet:null,rows:[],edit:null,next:null};
 const DESC={};
@@ -215,7 +220,7 @@ async function form(row){
   const hide=[...(own||bem?['status','penyelenggara','catatan','ormawa']:[]),...(bem?['kritik_saran']:[])];
   const f=FIELDS[sh].filter(x=>!hide.includes(x[0])),req=['judul','program','username','nama','jabatan','peran','bagian',...(doc?['pj','kontak','waktu','tautan']:[])];
   S.pk=[];if(sh==='lpj'){try{S.pk=(await post({action:'list',sheet:'proker'})).data.filter(x=>x.status_kem==='Disetujui'&&(bem?isBem(x):!isBem(x)))}catch(e){}}
-  S.bag=['Pimpinan'];if(sh==='struktur'){try{S.bag=['Pimpinan',...(await post({action:'list',sheet:'kementerian'})).data.filter(x=>x.logo!=='presiden-wapres').sort((a,b)=>a.urut-b.urut).map(x=>x.nama)]}catch(e){}}
+  S.bag=['Pimpinan','Staf Khusus'];if(sh==='struktur'){try{S.bag=['Pimpinan','Staf Khusus',...(await post({action:'list',sheet:'kementerian'})).data.filter(x=>x.logo!=='presiden-wapres').sort((a,b)=>a.urut-b.urut).map(x=>x.nama)]}catch(e){}}
   const inp=([k,l,t])=>{
     if(t==='bg'){const v=row?.[k]??'',o=[...new Set([...S.bag,v].filter(Boolean))];return`<label>${l}<select class="form-select" name="${k}" required>${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`}const v=row?.[k]??'',b=`class="form-control" name="${k}"`;
     if(t==='dep')return depEditor(row);
@@ -247,9 +252,10 @@ addEventListener('scroll',()=>{$('#top').classList.toggle('sm',scrollY>24);$('#u
 $('#up').onclick=()=>scrollTo({top:0});
 document.addEventListener('input',e=>{if(e.target.id==='q'){const v=e.target.value.toLowerCase();document.querySelectorAll('.tbl tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(v))}});
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-filter],[data-cat],[data-tab],[data-act],[data-ev],[data-kf],[data-view],[data-kt]');if(!b)return;const d=b.dataset;
+  const b=e.target.closest('[data-filter],[data-cat],[data-tab],[data-act],[data-ev],[data-kf],[data-view],[data-kt],[data-st]');if(!b)return;const d=b.dataset;
   if(d.ev){const x=(await get('event')).find(i=>String(i.id)===d.ev);if(x)modal(x.judul,`${x.poster?`<img class="w-100 mb-3 border border-2 border-dark" src="${thumb(x.poster)}" alt="Poster ${esc(x.judul)}" onerror="this.remove()">`:''}<p class="tag mb-1">${esc(x.penyelenggara)}</p><p><i class="bi bi-calendar-event"></i> ${fmt(x.tanggal)}${x.lokasi?'<br><i class="bi bi-geo-alt"></i> '+esc(x.lokasi):''}</p><p class="mb-0">Narahubung: <b>${esc(x.narahubung||'-')}</b></p>`,`${x.juknis?`<a class="btn-px alt" href="${url(x.juknis)}" target="_blank" rel="noopener">Juknis</a>`:''}${wa(x.kontak)?`<a class="btn-px" href="${wa(x.kontak)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Hubungi</a>`:''}`);return}
   if(d.kf){document.querySelectorAll('[data-kf]').forEach(c=>c.classList.toggle('on',c===b));document.querySelectorAll('.tbl tbody tr').forEach(r=>r.hidden=!(d.kf==='Semua'||r.dataset.s===d.kf));return}
+  if(d.st){const r=(S.stRows||[]).find(x=>String(x.id)===d.st);if(r)modal(r.jabatan,`<div class="ldr mb-3">${photo(r.foto,r.nama,72)}<div><span class="tag">${esc(r.bagian)}</span><div class="mname">${esc(r.nama||'Belum diisi')}</div></div></div><h3 class="h6">Tugas pokok dan fungsi</h3><ul class="mt-2">${String(r.tupoksi||'').split('\n').filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`,'<button class="btn-px alt" data-bs-dismiss="modal">Tutup</button>');return}
   if(d.kt){S.kemSheet=d.kt;return route()}
   if(d.act==='print')return print();
   if(d.view){S.view=d.view;return route()}
@@ -277,7 +283,7 @@ document.addEventListener('submit',async e=>{
     if(e.target.id==='tevForm'){const ok=o.status==='Disetujui';if(!ok&&!o.catatan.trim())throw new Error('Isi catatan alasan untuk ormawa');if(!ok&&!('catatan' in S.edit))throw new Error('Data belum dapat disimpan. Silakan coba lagi nanti.');
       await post({action:'save',sheet:'event',row:{...S.edit,status:ok?'Tayang':o.status,catatan:ok?'':o.catatan.trim()}});MD.hide();delete cache.event;toast(ok?'Event disetujui dan langsung tayang di web':'Keputusan tersimpan, catatan terkirim ke ormawa');route()}
     if(e.target.id==='kemForm'){if(o.status!=='Disetujui'&&!o.catatan.trim())throw new Error('Isi keterangan untuk ormawa');if(S.kemSheet!=='lpj'&&o.status==='Disetujui'&&S.edit.jenis==='Dana'&&(o.nominal_acc===undefined||o.nominal_acc===''))throw new Error('Isi nominal dana yang di-ACC');await post({action:'decide_kem',sheet:S.kemSheet||'proker',id:S.edit.id,status:o.status,catatan:o.catatan,nominal_acc:o.nominal_acc||''});MD.hide();toast('Putusan tersimpan');route()}
-    if(e.target.id==='crudForm'){const k=keyOf();if(S.edit)o[k]=S.edit[k];if(SH()==='event'&&ses().user.role!=='admin'&&S.edit&&'catatan' in S.edit)o.catatan='';if(SH()==='kementerian')o.departemen=JSON.stringify(collectDep());await post({action:'save',sheet:SH(),row:o});MD.hide();delete cache[SH()];toast('Tersimpan');route()}
+    if(e.target.id==='crudForm'){const k=keyOf();if(S.edit)o[k]=S.edit[k];if(SH()==='event'&&ses().user.role!=='admin'&&S.edit&&'catatan' in S.edit)o.catatan='';await post({action:'save',sheet:SH(),row:o});MD.hide();delete cache[SH()];toast('Tersimpan');route()}
   }catch(err){toast(err.message||'Gagal',false)}
 });
 route();

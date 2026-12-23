@@ -330,3 +330,38 @@ a.hd2:hover{background:#F3DDBE;color:var(--brown)}
  .mc::after{content:"";position:absolute;top:0;left:calc(var(--g)/-2);right:calc(var(--g)/-2);border-top:var(--ln) solid var(--c)}
  .mc:first-child::after{left:50%}.mc:last-child::after{right:50%}.mc:only-child::after{display:none}
 }
+
+/* ===== halaman Tentang ===== */
+.abt .h{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 var(--s3)}.abt p{max-width:68ch}.abt-sub{color:#6B4A30;margin:-8px 0 var(--s4)}
+.abt-intro{display:grid;gap:var(--s5);align-items:center}@media(min-width:992px){.abt-intro{grid-template-columns:1.25fr 1fr}}
+.tagbox{position:relative;background:var(--brown);color:#fff;padding:var(--s5);border:2px solid var(--brown);box-shadow:var(--sh);overflow:hidden}
+.tagbox small{display:block;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);margin-bottom:10px}
+.tagbox b{display:block;font-size:clamp(1.5rem,3.2vw,2.25rem);line-height:1.2}
+.tagbox::after{content:"";position:absolute;right:18px;bottom:18px;width:14px;height:14px;background:var(--orange);box-shadow:14px 0 0 var(--tan),0 14px 0 var(--mid),14px 14px 0 var(--light);opacity:.9}
+.abt-arti{max-width:860px}
+.visi{background:var(--light);border:2px solid var(--brown);box-shadow:var(--sh);padding:var(--s5);text-align:center}
+.visi q{display:block;max-width:900px;margin:0 auto;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.5;font-weight:700;quotes:none}
+.misi-grid{display:grid;gap:var(--s4);grid-template-columns:1fr}@media(min-width:768px){.misi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.misi-c{background:#fff;border:2px solid var(--brown);box-shadow:var(--sh);padding:var(--s4)}
+.misi-c .no{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--btn);color:#fff;font-weight:700;font-size:1.25rem;border:2px solid var(--brown);margin-bottom:12px;text-shadow:0 1px 0 rgba(60,35,15,.5)}
+.misi-c h3{font-size:1.0625rem;line-height:1.35;margin:0 0 10px}.misi-c p{margin:0;font-size:.9375rem;color:#4A3220}
+.logo-sec{display:grid;gap:var(--s5);align-items:center}@media(min-width:992px){.logo-sec{grid-template-columns:320px 1fr}}
+.logo-card{background:#fff;border:2px solid var(--brown);box-shadow:var(--sh);padding:var(--s5);display:grid;place-items:center}.logo-card img{height:220px;width:auto;max-width:100%}
+.pen{margin-top:var(--s4);max-width:440px}.pen-l{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#A5530F;font-weight:700;margin-bottom:8px}
+/* tim pengembang: struktur horizontal (kiri ke kanan) */
+.htree{display:flex;flex-direction:column;align-items:center;gap:26px;--hg:14px}
+.htree .pr{position:relative}
+.hc{display:flex;flex-direction:column;gap:var(--hg);width:min(100%,360px);position:relative}
+.hc+.hc::before{content:"";position:absolute;left:50%;top:-26px;height:26px;border-left:var(--ln) solid var(--c);margin-left:-1px}
+.hb{position:relative}
+@media(min-width:992px){
+ .htree{flex-direction:row;justify-content:center;align-items:center;gap:56px}
+ .hc{width:270px;flex:none;justify-content:center}.hc+.hc::before{display:none}
+ .hc.nx .hb .pr::after{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:28px;border-top:var(--ln) solid var(--c);margin-top:-1px}
+ .hc:not(:first-child) .hb::before{content:"";position:absolute;left:-28px;top:50%;width:28px;border-top:var(--ln) solid var(--c);margin-top:-1px}
+ .hc:not(:first-child) .hb::after{content:"";position:absolute;left:-28px;top:calc(var(--hg)/-2);bottom:calc(var(--hg)/-2);border-left:var(--ln) solid var(--c);margin-left:-1px}
+ .hc:not(:first-child) .hb:first-child::after{top:50%}.hc:not(:first-child) .hb:last-child::after{bottom:50%}.hc:not(:first-child) .hb:only-child::after{display:none}
+}
+:root{--s5:40px}
+.logo-sec h3{color:var(--brown);font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 8px}
+.logo-sec p{margin:0}

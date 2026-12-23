@@ -102,3 +102,10 @@ Tanpa kolom ini, keputusan Disetujui tetap jalan, tetapi Revisi/Ditolak ditolak 
 - Halaman Struktur: tiap orang punya kotak sendiri (foto, nama, jabatan, logo lembaga). Klik kotak untuk melihat tugas pokok dan fungsi. Staf Khusus berada di kolom kanan di bawah Sekretaris Kabinet.
 - Halaman Kementerian membaca nama dan tugas pokok dari sheet `struktur` yang sama. Tab admin Kementerian hanya berisi nama kementerian, call center, logo, dan urutan.
 - Memperbarui tabel struktur lama: jalankan fungsi `terapkanStrukturBaru` di Apps Script SEKALI. Foto dipertahankan jika nama sama.
+
+## Halaman Tentang (v10)
+- Menu "Tim Web" diganti **Tentang** (`#/tentang`; alamat lama `#/tim` tetap membuka halaman yang sama).
+- Isi halaman: deskripsi singkat, tagline, arti Winatra, visi, misi, makna logo, pencipta logo, dan Tim Pengembang (struktur horizontal, kiri ke kanan) di paling bawah.
+- Semua dapat diedit dari dasbor admin: tab **Tentang** (tagline, deskripsi, arti Winatra, visi, makna logo, pencipta logo: nama, jabatan, foto), tab **Misi** (tambah, ubah, hapus, urutan), dan tab **Tim Pengembang** (anggota tim, dengan saklar ON/OFF).
+- Bagian yang dikosongkan di admin otomatis disembunyikan di web (misalnya Arti Winatra sampai diisi).
+- Tagline di hero beranda ikut tabel Tentang.
